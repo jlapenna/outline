@@ -18,8 +18,10 @@ if (env.ENVIRONMENT === "test") {
   koa.use(errors.routes());
 }
 
-koa.use(assets.routes());
+// Discovery routes come before static assets so /static/manifest.webmanifest
+// is served dynamically rather than falling through to static file lookup.
 koa.use(discovery.routes());
+koa.use(assets.routes());
 koa.use(embeds.routes());
 koa.use(shares.routes());
 
