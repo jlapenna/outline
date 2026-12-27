@@ -21,6 +21,7 @@ export default function appHeaders() {
 
   return async function appHeadersMiddleware(ctx: AppContext, next: Next) {
     ctx.set("Timing-Allow-Origin", timingAllowOrigin);
+    ctx.set("Accept-CH", "Sec-CH-Prefers-Color-Scheme");
 
     // Allow the JS Self-Profiling API to be used for local performance work.
     if (env.isDevelopment) {

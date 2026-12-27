@@ -131,61 +131,10 @@ export default ({ mode }: ConfigEnv) => {
             },
           ],
         },
-        manifest: {
-          name: "Outline",
-          short_name: "Outline",
-          theme_color: "#fff",
-          background_color: "#fff",
-          start_url: "/",
-          scope: ".",
-          display: "standalone",
-          // For Chrome, you must provide at least a 192x192 pixel icon, and a 512x512 pixel icon.
-          // If only those two icon sizes are provided, Chrome will automatically scale the icons
-          // to fit the device. If you'd prefer to scale your own icons, and adjust them for
-          // pixel-perfection, provide icons in increments of 48dp.
-          icons: [
-            {
-              src: "/images/icon-192.png",
-              sizes: "192x192",
-              type: "image/png",
-            },
-            {
-              src: "/images/icon-512.png",
-              sizes: "512x512",
-              type: "image/png",
-            },
-            {
-              src: "/images/icon-maskable-192.png",
-              sizes: "192x192",
-              type: "image/png",
-              purpose: "maskable",
-            },
-            {
-              src: "/images/icon-maskable-512.png",
-              sizes: "512x512",
-              type: "image/png",
-              purpose: "maskable",
-            },
-            {
-              src: "/images/icon-maskable-1024.png",
-              sizes: "1024x1024",
-              type: "image/png",
-              purpose: "maskable",
-            },
-            {
-              src: "/images/icon-monochrome-512.png",
-              sizes: "512x512",
-              type: "image/png",
-              purpose: "monochrome",
-            },
-            {
-              src: "/images/icon-monochrome-1024.png",
-              sizes: "1024x1024",
-              type: "image/png",
-              purpose: "monochrome",
-            },
-          ],
-        },
+        // The Web App Manifest is served dynamically by
+        // server/routes/discovery/manifest.ts so splash and theme colors match
+        // dark and light mode.
+        manifest: false,
       }),
       // Generate a stats.json file for webpack that will be consumed by RelativeCI
       webpackStats(),

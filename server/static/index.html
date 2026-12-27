@@ -16,6 +16,12 @@
       content="#111319"
       media="(prefers-color-scheme: dark)"
     />
+    <meta name="slack-app-id" content="{slack-app-id}" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="{description}" />
+    <meta name="darkreader-lock" />
+    {head-tags}
     <script nonce="{csp-nonce}">
       (function () {
         var theme = "system";
@@ -44,14 +50,17 @@
           .forEach(function (element) {
             element.setAttribute("content", color);
           });
+
+        var manifest = document.querySelector('link[rel="manifest"]');
+        if (manifest) {
+          var manifestTheme = isDark ? (isMobile ? "black" : "dark") : "light";
+          manifest.setAttribute(
+            "href",
+            "/static/manifest.webmanifest?theme=" + manifestTheme
+          );
+        }
       })();
     </script>
-    <meta name="slack-app-id" content="{slack-app-id}" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="description" content="{description}" />
-    <meta name="darkreader-lock" />
-    {head-tags}
     <style>
       @font-face {
         font-family: "Inter";
